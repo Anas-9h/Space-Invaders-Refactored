@@ -1,0 +1,4 @@
+Intro SHA-256: 0deb7ec03c1a0c9b62dfb33f8df7c7224debcc56429de8ceb1c2dfb21af91ba0
+Help SHA-256: fe3675b7ae6c9f7577e3d9dd8160a804aa6db03c8653ff6a8684bfcecf1c8233
+Help SHA-256: fe3675b7ae6c9f7577e3d9dd8160a804aa6db03c8653ff6a8684bfcecf1c8233
+Window assertions passed: 80

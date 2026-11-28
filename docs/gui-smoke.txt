@@ -1,0 +1,1 @@
+Launch smoke: timeout status 124 (124 expected for open GUI)
