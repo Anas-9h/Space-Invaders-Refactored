@@ -1,0 +1,10 @@
+Initial formation SHA-256: e58db2050076c419f8ebcfd0babbe05e011e5ab73a897d4be0500395405225f7
+Modified formation SHA-256: 825b1c344166db50361e355105730490ccafb7229f0f0470da17e123d5c4cd93
+Reset formation SHA-256: e58db2050076c419f8ebcfd0babbe05e011e5ab73a897d4be0500395405225f7
+Formation assertions passed: 392
+Prototype assertions passed: 14
+Movement assertions passed: 526
+Intro SHA-256: 0deb7ec03c1a0c9b62dfb33f8df7c7224debcc56429de8ceb1c2dfb21af91ba0
+Help SHA-256: fe3675b7ae6c9f7577e3d9dd8160a804aa6db03c8653ff6a8684bfcecf1c8233
+Help SHA-256: fe3675b7ae6c9f7577e3d9dd8160a804aa6db03c8653ff6a8684bfcecf1c8233
+Window assertions passed: 80

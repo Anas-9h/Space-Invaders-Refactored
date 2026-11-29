@@ -4,7 +4,7 @@ import javax.swing.ImageIcon;
  * 
  * @author 
  */
-public class Alien extends Sprite {
+public class Alien extends Sprite implements FormationMember {
 
     private Bomb bomb;
     private final String alien = "/img/alien.png";
@@ -38,6 +38,23 @@ public class Alien extends Sprite {
 
     public void act(int direction) {
         this.x += direction;
+    }
+
+    @Override
+    public void moveHorizontally(int direction) {
+        if (isVisible()) {
+            act(direction);
+        }
+    }
+
+    @Override
+    public void moveDown(int distance) {
+        setY(getY() + distance);
+    }
+
+    @Override
+    public boolean hasReachedGround(int limit) {
+        return isVisible() && getY() > limit;
     }
 
     /*

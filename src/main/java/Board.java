@@ -1,7 +1,5 @@
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
@@ -27,11 +25,11 @@ public class Board extends JPanel implements Runnable, Commons {
 	private static final long serialVersionUID = 1L;
 
 	private Dimension d;
-	private ArrayList aliens;
+	private ArrayList<Alien> aliens;
+	private FormationMember formation;
 	private Player player;
 	private Shot shot;
-	private GameOver gameend;
-	private Won vunnet;
+	private final GameResultFacade resultScreen = new GameResultFacade();
 
 	private int alienX = 150;
 	private int alienY = 25;
@@ -64,7 +62,7 @@ public class Board extends JPanel implements Runnable, Commons {
 	}
 
 	public void gameInit() {
-		aliens = new ArrayList();
+		aliens = new ArrayList<Alien>();
 
 		Alien prototype = new Alien(alienX, alienY);
 
@@ -73,6 +71,8 @@ public class Board extends JPanel implements Runnable, Commons {
 				aliens.add(prototype.copyAt(alienX + 18 * j, alienY + 18 * i));
 			}
 		}
+
+		formation = new AlienFormation(aliens);
 
 		player = new Player();
 		shot = new Shot();
@@ -112,7 +112,7 @@ public class Board extends JPanel implements Runnable, Commons {
 	}
 
 	public void drawGameEnd(Graphics g) {
-		g.drawImage(gameend.getImage(), 0, 0, this);
+		resultScreen.drawGameEnd(g, this);
 	}
 
 	public void drawShot(Graphics g) {
@@ -155,30 +155,7 @@ public class Board extends JPanel implements Runnable, Commons {
 	}
 
 	public void gameOver() {
-		Graphics g = this.getGraphics();
-
-		gameend = new GameOver();
-		vunnet = new Won();
-
-		// g.setColor(Color.black);
-		g.fillRect(0, 0, BOARD_WIDTH, BOARD_HEIGTH);
-		if (havewon == true) {
-			g.drawImage(vunnet.getImage(), 0, 0, this);
-		} else {
-			g.drawImage(gameend.getImage(), 0, 0, this);
-		}
-		g.setColor(new Color(0, 32, 48));
-		g.fillRect(50, BOARD_WIDTH / 2 - 30, BOARD_WIDTH - 100, 50);
-		g.setColor(Color.white);
-		g.drawRect(50, BOARD_WIDTH / 2 - 30, BOARD_WIDTH - 100, 50);
-
-		Font small = new Font("Helvetica", Font.BOLD, 14);
-		FontMetrics metr = this.getFontMetrics(small);
-
-		g.setColor(Color.white);
-		g.setFont(small);
-		g.drawString(message, (BOARD_WIDTH - metr.stringWidth(message)) / 2,
-				BOARD_WIDTH / 2);
+		resultScreen.showResult(getGraphics(), this, havewon, message);
 	}
 
 	public void animationCycle() {
@@ -234,41 +211,22 @@ public class Board extends JPanel implements Runnable, Commons {
 
 			if (x >= BOARD_WIDTH - BORDER_RIGHT && direction != -1) {
 				direction = -1;
-				Iterator i1 = aliens.iterator();
-				while (i1.hasNext()) {
-					Alien a2 = (Alien) i1.next();
-					a2.setY(a2.getY() + GO_DOWN);
-				}
+				formation.moveDown(GO_DOWN);
 			}
 
 			if (x <= BORDER_LEFT && direction != 1) {
 				direction = 1;
 
-				Iterator i2 = aliens.iterator();
-				while (i2.hasNext()) {
-					Alien a = (Alien) i2.next();
-					a.setY(a.getY() + GO_DOWN);
-				}
+				formation.moveDown(GO_DOWN);
 			}
 		}
 
-		Iterator it = aliens.iterator();
-
-		while (it.hasNext()) {
-			Alien alien = (Alien) it.next();
-			if (alien.isVisible()) {
-
-				int y = alien.getY();
-
-				if (y > GROUND - ALIEN_HEIGHT) {
-					havewon = false;
-					ingame = false;
-					message = "Aliens estão invadindo a galáxia!";
-				}
-
-				alien.act(direction);
-			}
+		if (formation.hasReachedGround(GROUND - ALIEN_HEIGHT)) {
+			havewon = false;
+			ingame = false;
+			message = "Aliens estão invadindo a galáxia!";
 		}
+		formation.moveHorizontally(direction);
 
 		// bombs
 
