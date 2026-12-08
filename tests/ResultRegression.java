@@ -2,7 +2,6 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.lang.reflect.Field;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import java.util.HexFormat;
@@ -19,10 +18,6 @@ public class ResultRegression implements Commons {
         if (!condition) throw new AssertionError(message);
         checks++;
     }
-    private static void set(Board board, String name, Object value) throws Exception {
-        Field f = Board.class.getDeclaredField(name);
-        f.setAccessible(true); f.set(board, value);
-    }
     private static String hash(BufferedImage image) throws Exception {
         ByteBuffer bytes = ByteBuffer.allocate(image.getWidth()*image.getHeight()*4);
         for (int y=0;y<image.getHeight();y++)
@@ -34,7 +29,7 @@ public class ResultRegression implements Commons {
         String[] messages = {"Parab\u00e9ns! Voc\u00ea salvou a gal\u00e1xia!", "Seu planeta nos pertence agora...", "Aliens est\u00e3o invadindo a gal\u00e1xia!"};
         String[] hashes = new String[3];
         for (int i=0;i<3;i++) {
-            set(board,"havewon",i==0); set(board,"message",messages[i]);
+            board.setState(i==0 ? new VictoryState(messages[i]) : new DefeatState(messages[i]));
             board.gameOver();
             check(board.image.getRGB(50, BOARD_WIDTH/2-30)==Color.WHITE.getRGB(),"border");
             check(board.image.getRGB(51, BOARD_WIDTH/2-29)==new Color(0,32,48).getRGB(),"message background");

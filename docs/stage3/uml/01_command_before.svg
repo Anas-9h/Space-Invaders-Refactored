@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="438" viewBox="0 0 1030 438">
+<rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13" stroke="#34495b" stroke-width="1.8" fill="none"/></marker><marker id="triangle" markerWidth="19" markerHeight="20" refX="18" refY="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L18 10 L1 19 Z" stroke="#34495b" stroke-width="1.8" fill="white"/></marker></defs>
+<rect x="20" y="15" width="300" height="158" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="20" y="15" width="300" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="170.0" y="41" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">Board</text>
+<path d="M20 53 H320" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="77" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- player: Player</text>
+<text x="30" y="101" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- shot: Shot</text>
+<text x="30" y="125" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- ingame: boolean</text>
+<path d="M20 137 H320" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="161" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ gameInit(): void</text>
+<rect x="400" y="15" width="360" height="116" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="400" y="15" width="360" height="56" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="580.0" y="35" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#243749">«inner class of Board»</text>
+<text x="580.0" y="59" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">TAdapter</text>
+<path d="M400 71 H760" stroke="#34495b" stroke-width="1.5"/>
+<text x="410" y="95" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ keyPressed(e: KeyEvent): void</text>
+<text x="410" y="119" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ keyReleased(e: KeyEvent): void</text>
+<rect x="840" y="15" width="170" height="38" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="840" y="15" width="170" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="925.0" y="41" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">KeyAdapter</text>
+<rect x="20" y="320" width="300" height="74" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="20" y="320" width="300" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="170.0" y="346" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">Shot</text>
+<path d="M20 358 H320" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="382" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ Shot(x: int, y: int)</text>
+<rect x="400" y="320" width="360" height="98" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="400" y="320" width="360" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="580.0" y="346" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">Player</text>
+<path d="M400 358 H760" stroke="#34495b" stroke-width="1.5"/>
+<text x="410" y="382" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ keyPressed(e: KeyEvent): void</text>
+<text x="410" y="406" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ keyReleased(e: KeyEvent): void</text>
+<path d="M320 80 L400 80" fill="none" stroke="#34495b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="330" y="69" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">listener</text>
+<path d="M760 34 L840 34" fill="none" stroke="#34495b" stroke-width="1.8" marker-end="url(#triangle)"/>
+<path d="M640 131 L640 320" fill="none" stroke="#34495b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="652" y="231.5" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">player</text>
+<path d="M440 131 L440 265 L170 265 L170 320" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+<text x="180" y="255" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">creates</text>
+</svg>

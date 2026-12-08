@@ -1,0 +1,7 @@
+player moved left by the live loop: true (270 -> 2)
+shots observed in flight: true
+state while playing: PlayingState
+animator thread finished by itself: true
+state at the end: VictoryState
+result screen drawn: true
+uncaught exceptions: 0

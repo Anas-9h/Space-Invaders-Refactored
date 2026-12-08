@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="806" viewBox="0 0 1070 806">
+<rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13" stroke="#34495b" stroke-width="1.8" fill="none"/></marker><marker id="triangle" markerWidth="19" markerHeight="20" refX="18" refY="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L18 10 L1 19 Z" stroke="#34495b" stroke-width="1.8" fill="white"/></marker></defs>
+<rect x="560" y="15" width="400" height="182" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="560" y="15" width="400" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="760.0" y="41" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">Board</text>
+<path d="M560 53 H960" stroke="#34495b" stroke-width="1.5"/>
+<text x="570" y="77" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- state: GameState</text>
+<path d="M560 89 H960" stroke="#34495b" stroke-width="1.5"/>
+<text x="570" y="113" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ paint(g: Graphics): void</text>
+<text x="570" y="137" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ run(): void</text>
+<text x="570" y="161" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ gameOver(): void</text>
+<text x="570" y="185" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ setState(next: GameState): void</text>
+<rect x="20" y="15" width="440" height="164" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="20" y="15" width="440" height="56" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="240.0" y="35" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#243749">«interface»</text>
+<text x="240.0" y="59" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">GameState</text>
+<path d="M20 71 H460" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="95" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ isRunning(): boolean</text>
+<text x="30" y="119" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ render(board: Board, g: Graphics): void</text>
+<text x="30" y="143" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ showResult(facade: GameResultFacade,</text>
+<text x="30" y="167" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics, owner: Component): void</text>
+<rect x="20" y="330" width="330" height="218" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="20" y="330" width="330" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="185.0" y="356" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">PlayingState</text>
+<path d="M20 368 H350" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="392" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ isRunning(): boolean</text>
+<text x="30" y="416" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ render(board: Board,</text>
+<text x="30" y="440" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics): void</text>
+<text x="30" y="464" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ showResult(</text>
+<text x="30" y="488" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   facade: GameResultFacade,</text>
+<text x="30" y="512" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics,</text>
+<text x="30" y="536" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   owner: Component): void</text>
+<rect x="370" y="330" width="330" height="278" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="370" y="330" width="330" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="535.0" y="356" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">VictoryState</text>
+<path d="M370 368 H700" stroke="#34495b" stroke-width="1.5"/>
+<text x="380" y="392" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- message: String</text>
+<path d="M370 404 H700" stroke="#34495b" stroke-width="1.5"/>
+<text x="380" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ message(): String</text>
+<text x="380" y="452" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ isRunning(): boolean</text>
+<text x="380" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ render(board: Board,</text>
+<text x="380" y="500" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics): void</text>
+<text x="380" y="524" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ showResult(</text>
+<text x="380" y="548" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   facade: GameResultFacade,</text>
+<text x="380" y="572" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics,</text>
+<text x="380" y="596" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   owner: Component): void</text>
+<rect x="720" y="330" width="330" height="278" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="720" y="330" width="330" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="885.0" y="356" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">DefeatState</text>
+<path d="M720 368 H1050" stroke="#34495b" stroke-width="1.5"/>
+<text x="730" y="392" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- message: String</text>
+<path d="M720 404 H1050" stroke="#34495b" stroke-width="1.5"/>
+<text x="730" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ message(): String</text>
+<text x="730" y="452" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ isRunning(): boolean</text>
+<text x="730" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ render(board: Board,</text>
+<text x="730" y="500" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics): void</text>
+<text x="730" y="524" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ showResult(</text>
+<text x="730" y="548" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   facade: GameResultFacade,</text>
+<text x="730" y="572" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   g: Graphics,</text>
+<text x="730" y="596" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   owner: Component): void</text>
+<rect x="420" y="688" width="480" height="98" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="420" y="688" width="480" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="660.0" y="714" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">GameResultFacade</text>
+<path d="M420 726 H900" stroke="#34495b" stroke-width="1.5"/>
+<text x="430" y="750" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ showResult(g: Graphics, owner: Component,</text>
+<text x="430" y="774" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   havewon: boolean, message: String): void</text>
+<path d="M560 70 L460 70" fill="none" stroke="#34495b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="480" y="59" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">state</text>
+<path d="M160 330 L160 179" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#triangle)"/>
+<path d="M385 330 L385 179" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#triangle)"/>
+<path d="M880 330 L880 265 L450 265 L450 179" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#triangle)"/>
+<path d="M480 608 L480 688" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+<text x="492" y="654.0" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">uses</text>
+<path d="M840 608 L840 688" fill="none" stroke="#34495b" stroke-width="1.8" stroke-dasharray="9 6" marker-end="url(#arrow)"/>
+<text x="852" y="654.0" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">uses</text>
+</svg>

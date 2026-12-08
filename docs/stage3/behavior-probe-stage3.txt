@@ -1,0 +1,32 @@
+== game flow
+initial            true,true,Seu planeta nos pertence agora...
+all aliens killed  false,true,Parab?ns! Voc? salvou a gal?xia! screen=31957699af960064c06594d7b9a76a1e34ad50aba47131964232de86473f7454
+aliens invade      false,false,Aliens est?o invadindo a gal?xia! screen=2cd5735afdeb901767e5f87ecdd2878c731caf966dbee749f1c12b026fbd3640
+kill + invade      false,false,Aliens est?o invadindo a gal?xia! screen=2cd5735afdeb901767e5f87ecdd2878c731caf966dbee749f1c12b026fbd3640
+player destroyed   false,false,Seu planeta nos pertence agora... screen=a4eb3b40e445869495f951cc3dc60a4792bac092aa5f50c61d6504f63c0d3df1
+paint while playing 2acee6b9a1c2eba2c6d2b2f94f41f47eba956b60be3d53ea037b2b2e0168031c
+paint after the end a327d0c4effd7bffa96e0eee3d5cd39c28e3962580079dbd7c86e7ccbdff3b9e
+== input
+idle                         x=270 shotVisible=false shotAt=0,0
+press LEFT                   x=268 shotVisible=false shotAt=0,0
+press LEFT again (repeat)    x=266 shotVisible=false shotAt=0,0
+act                          x=264 shotVisible=false shotAt=0,0
+release LEFT                 x=264 shotVisible=false shotAt=0,0
+act                          x=264 shotVisible=false shotAt=0,0
+press RIGHT                  x=266 shotVisible=false shotAt=0,0
+press LEFT while RIGHT       x=264 shotVisible=false shotAt=0,0
+release RIGHT                x=264 shotVisible=false shotAt=0,0
+act                          x=264 shotVisible=false shotAt=0,0
+press SPACE                  x=264 shotVisible=true shotAt=270,399
+cycle (shot flies)           x=264 shotVisible=true shotAt=270,391
+press SPACE while shot flies x=264 shotVisible=true shotAt=270,391
+release SPACE                x=264 shotVisible=true shotAt=270,391
+press unrelated key A        x=264 shotVisible=true shotAt=270,391
+60 cycles later              x=264 shotVisible=false shotAt=270,7
+press SPACE (shot gone)      x=264 shotVisible=true shotAt=270,399
+200 x LEFT (wall)            x=2 shotVisible=true shotAt=270,399
+400 x RIGHT (wall)           x=590 shotVisible=true shotAt=270,399
+ended: press SPACE           x=270 shotVisible=false shotAt=0,0
+ended: press LEFT            x=268 shotVisible=false shotAt=0,0
+gameInit replaces player   true
+after gameInit: press LEFT   x=268 shotVisible=true shotAt=0,0

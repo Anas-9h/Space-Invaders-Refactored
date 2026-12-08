@@ -1,0 +1,15 @@
+[control (no mutation)]  StateRegression:pass CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:pass
+[gameInit forgets bindKeys()]  StateRegression:pass CommandRegression:FAIL MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[fire ignores game state]  StateRegression:FAIL CommandRegression:FAIL MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[fire ignores shot in flight]  StateRegression:pass CommandRegression:FAIL MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[stop command uses wrong speed]  StateRegression:pass CommandRegression:FAIL MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[RIGHT bound to left speed]  StateRegression:pass CommandRegression:FAIL MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[playing state forgets to draw shot]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:pass
+[playing state forgets ground line]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[defeat state reports a win]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[invasion sets VictoryState]  StateRegression:FAIL CommandRegression:pass MovementRegression:FAIL ResultRegression:pass BehaviorProbe:FAIL
+[victory sets DefeatState]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[player destruction is not a defeat]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[paint ignores state]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:FAIL
+[game loop never stops]  StateRegression:FAIL CommandRegression:pass MovementRegression:pass ResultRegression:pass BehaviorProbe:pass
+[gameOver ignores state]  StateRegression:pass CommandRegression:pass MovementRegression:pass ResultRegression:FAIL BehaviorProbe:FAIL

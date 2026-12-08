@@ -2,7 +2,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Toolkit;
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 import java.util.ArrayList;
@@ -36,10 +35,9 @@ public class Board extends JPanel implements Runnable, Commons {
 	private int direction = -1;
 	private int deaths = 0;
 
-	private boolean ingame = true;
-	private boolean havewon = true;
+	private volatile GameState state = new PlayingState();
+	private final InputHandler input = new InputHandler();
 	private final String expl = "/img/explosion.png";
-	private String message = "Seu planeta nos pertence agora...";
 
 	private Thread animator;
 
@@ -47,7 +45,7 @@ public class Board extends JPanel implements Runnable, Commons {
 	 * Constructor
 	 */
 	public Board() {
-		addKeyListener(new TAdapter());
+		addKeyListener(input);
 		setFocusable(true);
 		d = new Dimension(BOARD_WIDTH, BOARD_HEIGTH);
 		setBackground(Color.black);
@@ -76,8 +74,9 @@ public class Board extends JPanel implements Runnable, Commons {
 
 		player = new Player();
 		shot = new Shot();
+		bindKeys();
 
-		if (animator == null || !ingame) {
+		if (animator == null || !state.isRunning()) {
 			animator = new Thread(this);
 			animator.start();
 		}
@@ -106,8 +105,7 @@ public class Board extends JPanel implements Runnable, Commons {
 
 		if (player.isDying()) {
 			player.die();
-			havewon = false;
-			ingame = false;
+			setState(new DefeatState("Seu planeta nos pertence agora..."));
 		}
 	}
 
@@ -141,27 +139,19 @@ public class Board extends JPanel implements Runnable, Commons {
 		g.fillRect(0, 0, d.width, d.height);
 		g.setColor(Color.green);
 
-		if (ingame) {
-
-			g.drawLine(0, GROUND, BOARD_WIDTH, GROUND);
-			drawAliens(g);
-			drawPlayer(g);
-			drawShot(g);
-			drawBombing(g);
-		}
+		state.render(this, g);
 
 		Toolkit.getDefaultToolkit().sync();
 		g.dispose();
 	}
 
 	public void gameOver() {
-		resultScreen.showResult(getGraphics(), this, havewon, message);
+		state.showResult(resultScreen, getGraphics(), this);
 	}
 
 	public void animationCycle() {
 		if (deaths == NUMBER_OF_ALIENS_TO_DESTROY) {
-			ingame = false;
-			message = "Parabéns! Você salvou a galáxia!";
+			setState(new VictoryState("Parabéns! Você salvou a galáxia!"));
 		}
 
 		// player
@@ -222,9 +212,7 @@ public class Board extends JPanel implements Runnable, Commons {
 		}
 
 		if (formation.hasReachedGround(GROUND - ALIEN_HEIGHT)) {
-			havewon = false;
-			ingame = false;
-			message = "Aliens estão invadindo a galáxia!";
+			setState(new DefeatState("Aliens estão invadindo a galáxia!"));
 		}
 		formation.moveHorizontally(direction);
 
@@ -276,7 +264,7 @@ public class Board extends JPanel implements Runnable, Commons {
 
 		beforeTime = System.currentTimeMillis();
 
-		while (ingame) {
+		while (state.isRunning()) {
 			repaint();
 			animationCycle();
 
@@ -295,27 +283,28 @@ public class Board extends JPanel implements Runnable, Commons {
 		gameOver();
 	}
 
-	private class TAdapter extends KeyAdapter {
+	/*
+	 * The movement commands keep a reference to the current Player, so the
+	 * bindings are rebuilt every time gameInit() replaces it.
+	 */
+	private void bindKeys() {
+		Command stop = new MoveCommand(player, 0);
+		input.bind(KeyEvent.VK_LEFT, new MoveCommand(player, -Player.SPEED), stop);
+		input.bind(KeyEvent.VK_RIGHT, new MoveCommand(player, Player.SPEED), stop);
+		input.bind(KeyEvent.VK_SPACE, new FireCommand(this), null);
+	}
 
-		public void keyReleased(KeyEvent e) {
-			player.keyReleased(e);
+	/*
+	 * Receiver action of FireCommand: one shot at a time, and only while the
+	 * game is running.
+	 */
+	void fire() {
+		if (state.isRunning() && !shot.isVisible()) {
+			shot = new Shot(player.getX(), player.getY());
 		}
+	}
 
-		public void keyPressed(KeyEvent e) {
-
-			player.keyPressed(e);
-
-			int x = player.getX();
-			int y = player.getY();
-
-			if (ingame) {
-				int key = e.getKeyCode();
-				if (key == KeyEvent.VK_SPACE) {
-
-					if (!shot.isVisible())
-						shot = new Shot(x, y);
-				}
-			}
-		}
+	void setState(GameState next) {
+		state = next;
 	}
 }

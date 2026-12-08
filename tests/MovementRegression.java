@@ -55,9 +55,10 @@ public class MovementRegression implements Commons {
             check(a.getBomb().getY() == 11 && !a.getBomb().isDestroyed(), "bomb unaffected " + i);
         }
         check((int)field(board,"direction") == direction,"direction");
-        check((boolean)field(board,"ingame") == (scenario != 3),"game state");
-        check((boolean)field(board,"havewon") == (scenario != 3),"outcome");
-        if (scenario == 3) check(((String)field(board,"message")).contains("Aliens"), "invasion message");
+        GameState state = (GameState) field(board, "state");
+        check(state.isRunning() == (scenario != 3), "game state");
+        check(!(state instanceof DefeatState) == (scenario != 3), "outcome");
+        if (scenario == 3) check(((DefeatState) state).message().contains("Aliens"), "invasion message");
     }
     public static void main(String[] args) throws Exception {
         for (int i=0; i<7; i++) scenario(i);

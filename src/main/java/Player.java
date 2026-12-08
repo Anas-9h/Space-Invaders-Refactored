@@ -1,5 +1,3 @@
-import java.awt.event.KeyEvent;
-
 import javax.swing.ImageIcon;
 
 /**
@@ -7,6 +5,9 @@ import javax.swing.ImageIcon;
  * @author
  */
 public class Player extends Sprite implements Commons {
+
+	/** Horizontal distance covered per animation cycle while a movement key is held. */
+	public static final int SPEED = 2;
 
 	private final int START_Y = 400;
 	private final int START_X = 270;
@@ -35,28 +36,7 @@ public class Player extends Sprite implements Commons {
 			x = BOARD_WIDTH - 2 * width;
 	}
 
-	public void keyPressed(KeyEvent e) {
-		int key = e.getKeyCode();
-
-		if (key == KeyEvent.VK_LEFT) {
-			dx = -2;
-		}
-
-		if (key == KeyEvent.VK_RIGHT) {
-			dx = 2;
-		}
-
-	}
-
-	public void keyReleased(KeyEvent e) {
-		int key = e.getKeyCode();
-
-		if (key == KeyEvent.VK_LEFT) {
-			dx = 0;
-		}
-
-		if (key == KeyEvent.VK_RIGHT) {
-			dx = 0;
-		}
+	public void setSpeed(int dx) {
+		this.dx = dx;
 	}
 }

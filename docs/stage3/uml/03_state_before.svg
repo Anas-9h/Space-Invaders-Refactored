@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="337" viewBox="0 0 1030 337">
+<rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13" stroke="#34495b" stroke-width="1.8" fill="none"/></marker><marker id="triangle" markerWidth="19" markerHeight="20" refX="18" refY="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L18 10 L1 19 Z" stroke="#34495b" stroke-width="1.8" fill="white"/></marker></defs>
+<rect x="20" y="15" width="370" height="302" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="20" y="15" width="370" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="205.0" y="41" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">Board</text>
+<path d="M20 53 H390" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="77" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- ingame: boolean</text>
+<text x="30" y="101" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- havewon: boolean</text>
+<text x="30" y="125" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- message: String</text>
+<text x="30" y="149" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">- resultScreen: GameResultFacade</text>
+<path d="M20 161 H390" stroke="#34495b" stroke-width="1.5"/>
+<text x="30" y="185" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ paint(g: Graphics): void</text>
+<text x="30" y="209" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ run(): void</text>
+<text x="30" y="233" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ gameOver(): void</text>
+<text x="30" y="257" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ animationCycle(): void</text>
+<text x="30" y="281" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">+ drawPlayer(g: Graphics): void</text>
+<text x="30" y="305" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ fire(): void</text>
+<rect x="540" y="15" width="470" height="98" fill="white" stroke="#34495b" stroke-width="1.8"/>
+<rect x="540" y="15" width="470" height="38" fill="#e6edf3" stroke="#34495b" stroke-width="1.8"/>
+<text x="775.0" y="41" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#243749">GameResultFacade</text>
+<path d="M540 53 H1010" stroke="#34495b" stroke-width="1.5"/>
+<text x="550" y="77" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">~ showResult(g: Graphics, owner: Component,</text>
+<text x="550" y="101" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#243749" xml:space="preserve">   havewon: boolean, message: String): void</text>
+<path d="M390 70 L540 70" fill="none" stroke="#34495b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="398" y="59" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#243749">resultScreen</text>
+</svg>

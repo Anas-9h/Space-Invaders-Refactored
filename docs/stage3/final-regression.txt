@@ -1,0 +1,8 @@
+Formation assertions passed: 392
+Prototype assertions passed: 14
+Movement assertions passed: 526
+Composite assertions passed: 7
+Result assertions passed: 15
+State assertions passed: 24
+Command assertions passed: 17
+WindowRegression: not run here (headless JRE; unchanged files SpaceInvaders.java and WindowBuilder.java)
